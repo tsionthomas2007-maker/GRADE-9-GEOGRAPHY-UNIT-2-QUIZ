@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 Geography — Unit 2: Climate of Ethiopia Interactive Quiz</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp English + Amharic rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+            amharic: ['Noto Sans Ethiopic', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center font-extrabold text-lg shadow-md">
+          G9
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Grade 9 Geography — Unit 2</h1>
+          <p class="text-xs text-slate-500 font-medium">Climate of Ethiopia • 50 Interactive Items</p>
+        </div>
+      </div>
+
+      <!-- Header Controls: Narrator Toggle & Teacher Dashboard -->
+      <div class="flex items-center gap-2">
+        <!-- Narrator Quick Toggle -->
+        <button id="headerNarratorBtn" type="button" onclick="toggleAutoNarrator()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition shadow-sm"
+          title="Toggle British Female Narrator Auto-Read">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z" />
+          </svg>
+          <span id="headerNarratorLabel">Narrator: ON</span>
+        </button>
+
+        <!-- Teacher Dashboard Button -->
+        <button id="teacherDashBtn" type="button" onclick="openTeacherDashboard()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition shadow-sm">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Teacher Dashboard</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== 1. WELCOME & STUDENT IDENTIFICATION VIEW ==================== -->
+    <section id="welcomeView" class="max-w-2xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-cyan-700 p-6 sm:p-8 text-white">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold mb-4">
+            <span>🌍 Interactive Assessment</span>
+            <span>•</span>
+            <span>🇬🇧 British Female Narrator</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+            Unit Two: Climate of Ethiopia
+          </h2>
+          <p class="text-emerald-100 text-sm sm:text-base leading-relaxed">
+            Test your mastery across all 50 comprehensive items covering weather &amp; climate, climate controls, agro-climatic zones, rainfall regions, and meteorological instruments.
+          </p>
+        </div>
+
+        <!-- Identification Form & Quiz Rules -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Feature Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-lg font-extrabold text-emerald-700">50</div>
+              <div class="text-xs text-slate-600 font-medium">Total Items</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-lg font-extrabold text-indigo-700">Instant</div>
+              <div class="text-xs text-slate-600 font-medium">Locked Feedback</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-lg font-extrabold text-amber-600">EN + አማ</div>
+              <div class="text-xs text-slate-600 font-medium">Bilingual Guide</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-lg font-extrabold text-rose-600">Auto</div>
+              <div class="text-xs text-slate-600 font-medium">Graded &amp; Email</div>
+            </div>
+          </div>
+
+          <!-- Student Identification Fields -->
+          <div class="space-y-4">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 inline-flex items-center justify-center text-xs font-bold">1</span>
+              Student Identification
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                  Full Name <span class="text-rose-500">*</span>
+                </label>
+                <input id="studentName" type="text" placeholder="e.g., Abebe Bikila"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm transition" />
+              </div>
+              <div>
+                <label for="studentId" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                  ID Number <span class="text-rose-500">*</span>
+                </label>
+                <input id="studentId" type="text" placeholder="e.g., G9-2026-042"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm transition" />
+              </div>
+            </div>
+
+            <!-- Inline Validation Error -->
+            <div id="formError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium flex items-center gap-2">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+              </svg>
+              <span id="formErrorText">Please enter both your Full Name and ID Number to start.</span>
+            </div>
+          </div>
+
+          <!-- Instructions Box -->
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm space-y-1.5">
+            <p class="font-bold flex items-center gap-1.5">
+              <span>📌</span> Important Assessment Rules:
+            </p>
+            <ul class="list-disc list-inside space-y-1 text-amber-800">
+              <li>Once you click an option, your choice is <strong>irreversible (locked)</strong> and graded immediately.</li>
+              <li>Wrong answers are highlighted in red while the correct answer is highlighted in green, with detailed <strong>English &amp; Amharic</strong> explanations.</li>
+              <li>Use <strong>Back</strong>, <strong>Skip / Jump Next</strong>, or the question map to navigate freely before clicking <strong>Submit Quiz</strong>.</li>
+              <li>A dedicated <strong>British female voice narrator</strong> can read questions and explanations aloud.</li>
+            </ul>
+          </div>
+
+          <!-- Voice Status Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-600">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="voiceStatusText">Narrator Voice: Detecting British English Female voice...</span>
+            </div>
+            <button type="button" onclick="testNarratorVoice()" class="text-emerald-700 font-semibold hover:underline">
+              🔊 Test Voice
+            </button>
+          </div>
+
+          <!-- Start Button -->
+          <button id="startQuizBtn" type="button" onclick="startQuiz()"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2">
+            <span>Start Quiz</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. INTERACTIVE QUIZ VIEW ==================== -->
+    <section id="quizView" class="hidden space-y-5">
+      <!-- Top Student & Progress Strip -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs" id="displayStudentId">ID</span>
+            <span class="font-bold text-slate-800" id="displayStudentName">Student Name</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700" id="timerDisplay">⏱ 00:00</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200" id="liveScoreBadge">Score: 0 / 50</span>
+            <button type="button" onclick="toggleNavigatorModal()"
+              class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
+              📋 Question Map
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
+          <span id="progressText">Question 1 of 50</span>
+          <span id="answeredCountText">0 Answered • 50 Remaining</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-300" style="width: 2%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200/90 p-5 sm:p-8 space-y-6">
+        <!-- Category Pill & Narrator Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span id="questionTopicBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold">
+            Section 2.1
+          </span>
+
+          <!-- Dedicated Narrator Controls for Current Question -->
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="speakCurrentQuestion()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M11 5L6 9H2v6h4l5 4V5z" />
+              </svg>
+              <span>Read Question</span>
+            </button>
+            <button type="button" onclick="stopSpeaking()"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+              title="Stop Voice Narration">
+              <span>⏹ Stop</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Text -->
+        <div>
+          <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+            <!-- Populated by JS -->
+          </h2>
+          <p id="lockNotice" class="mt-2 text-xs text-slate-500 font-medium">
+            Select an option below. Your answer will be locked immediately upon selection.
+          </p>
+        </div>
+
+        <!-- Clickable Option Buttons Container -->
+        <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Instant Feedback & Bilingual Explanation Box -->
+        <div id="feedbackBox" class="hidden rounded-2xl border p-5 space-y-4 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="feedbackHeader" class="flex items-center gap-2 text-base font-extrabold">
+              <!-- Correct / Incorrect status -->
+            </div>
+            <button type="button" onclick="speakCurrentExplanation()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white border border-slate-200 text-slate-700 text-xs font-semibold shadow-sm transition">
+              <span>🔊 Listen to Explanation</span>
+            </button>
+          </div>
+
+          <!-- English Explanation -->
+          <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">English Explanation</div>
+            <p id="explanationEn" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <!-- Amharic Explanation -->
+          <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80 font-amharic">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1">የአማርኛ ማብራሪያ (Amharic Explanation)</div>
+            <p id="explanationAm" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Navigation Controls: Back, Skip/Jump Next, Submit -->
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button id="backBtn" type="button" onclick="prevQuestion()"
+            class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Back</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2.5 ml-auto">
+            <!-- Jump Next / Skip Button -->
+            <button id="skipNextBtn" type="button" onclick="nextQuestion()"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition">
+              <span id="skipNextLabel">Skip / Jump Next</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <!-- Submit Quiz Button -->
+            <button id="submitQuizBtn" type="button" onclick="requestSubmitQuiz()"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-md transition">
+              <span>Submit Quiz</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. AUTO-GRADED RESULTS & EMAIL VIEW ==================== -->
+    <section id="resultsView" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <!-- Results Hero -->
+        <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-cyan-700 p-6 sm:p-8 text-white text-center">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">
+            <span>🎓 Assessment Completed &amp; Auto-Graded</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-1" id="resStudentName">Student Name</h2>
+          <p class="text-emerald-100 text-sm font-medium mb-6" id="resStudentMeta">ID: — • Completed on —</p>
+
+          <!-- Score Circle -->
+          <div class="inline-flex flex-col items-center justify-center w-36 h-36 rounded-full bg-white text-slate-900 shadow-xl ring-8 ring-white/20">
+            <span id="resPercent" class="text-3xl font-extrabold text-emerald-700">0%</span>
+            <span id="resScoreFraction" class="text-xs font-bold text-slate-500 mt-0.5">0 / 50</span>
+            <span id="resGradeBadge" class="mt-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">Grade</span>
+          </div>
+        </div>
+
+        <!-- Score Stats & Actions -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div id="statCorrect" class="text-2xl font-extrabold text-emerald-700">0</div>
+              <div class="text-xs font-semibold text-emerald-800">Correct</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+              <div id="statWrong" class="text-2xl font-extrabold text-rose-700">0</div>
+              <div class="text-xs font-semibold text-rose-800">Incorrect</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <div id="statSkipped" class="text-2xl font-extrabold text-amber-700">0</div>
+              <div class="text-xs font-semibold text-amber-800">Unanswered</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+              <div id="statTime" class="text-2xl font-extrabold text-indigo-700">00:00</div>
+              <div class="text-xs font-semibold text-indigo-800">Time Taken</div>
+            </div>
+          </div>
+
+          <!-- Email Submission Panel -->
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-indigo-50 to-sky-50 border border-indigo-200 space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">Send Score to Teacher via Email</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  Submit your official score report directly to <strong class="text-indigo-700">mesayferedegn2@gmail.com</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" onclick="sendScoreViaEmail()"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition">
+                <span>📧 Email Score to mesayferedegn2@gmail.com</span>
+              </button>
+              <button type="button" onclick="copyScoreReport()"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-sm transition">
+                <span>📋 Copy Score Report</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" onclick="openTeacherDashboard()"
+              class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+              📊 Open Teacher Dashboard
+            </button>
+            <button type="button" onclick="restartQuiz()"
+              class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+              🔄 Take Quiz Again (New Student)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Item-by-Item Review Accordion -->
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200 p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-slate-900">Detailed Answer Review (All 50 Items)</h3>
+          <div class="flex gap-2">
+            <button type="button" onclick="filterReview('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white" id="revFilterAll">All (50)</button>
+            <button type="button" onclick="filterReview('wrong')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200" id="revFilterWrong">Incorrect</button>
+            <button type="button" onclick="filterReview('correct')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200" id="revFilterCorrect">Correct</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TEACHER RESULTS DASHBOARD VIEW ==================== -->
+    <section id="teacherView" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 text-xs font-bold mb-2">
+              Instructor Portal
+            </span>
+            <h2 class="text-2xl font-extrabold">Teacher Results Dashboard</h2>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1">
+              View submitted student scores, IDs, completion times, and export records. Email target: <strong>mesayferedegn2@gmail.com</strong>
+            </p>
+          </div>
+          <button type="button" onclick="closeTeacherDashboard()"
+            class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition">
+            ← Return to Quiz
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Class Summary Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div id="dashTotalStudents" class="text-2xl font-extrabold text-slate-900">0</div>
+              <div class="text-xs font-semibold text-slate-500">Submissions</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div id="dashAvgScore" class="text-2xl font-extrabold text-emerald-700">0%</div>
+              <div class="text-xs font-semibold text-emerald-700">Class Average</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+              <div id="dashHighest" class="text-2xl font-extrabold text-indigo-700">0%</div>
+              <div class="text-xs font-semibold text-indigo-700">Highest Score</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <div id="dashPassRate" class="text-2xl font-extrabold text-amber-700">0%</div>
+              <div class="text-xs font-semibold text-amber-700">Pass Rate (≥50%)</div>
+            </div>
+          </div>
+
+          <!-- Search & Export Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <input id="dashSearch" type="text" oninput="renderTeacherTable()" placeholder="Search by Student Name or ID..."
+              class="w-full sm:w-72 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportResultsCSV()"
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                ⬇ Export CSV
+              </button>
+              <button type="button" onclick="confirmClearDashboard()"
+                class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+                🗑 Clear Records
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider">
+                  <th class="py-3 px-4 font-bold">#</th>
+                  <th class="py-3 px-4 font-bold">Full Name</th>
+                  <th class="py-3 px-4 font-bold">ID Number</th>
+                  <th class="py-3 px-4 font-bold">Score</th>
+                  <th class="py-3 px-4 font-bold">Percentage</th>
+                  <th class="py-3 px-4 font-bold">Time</th>
+                  <th class="py-3 px-4 font-bold">Submitted</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody" class="divide-y divide-slate-200 bg-white">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== QUESTION NAVIGATOR MODAL ==================== -->
+  <div id="navigatorModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Jump to Any Question (1–50)</h3>
+          <p class="text-xs text-slate-500">Green = Correct • Red = Incorrect • Gray = Unanswered</p>
+        </div>
+        <button type="button" onclick="toggleNavigatorModal()"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+      <div id="navigatorGrid" class="p-5 grid grid-cols-5 sm:grid-cols-10 gap-2 overflow-y-auto">
+        <!-- 50 buttons generated by JS -->
+      </div>
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button type="button" onclick="toggleNavigatorModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+          Close Map
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION / MESSAGE MODAL (NO alert/confirm) ==================== -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 space-y-4">
+      <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">Confirm Action</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button id="modalCancelBtn" type="button" onclick="closeCustomModal()"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+          Cancel
+        </button>
+        <button id="modalConfirmBtn" type="button"
+          class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white text-sm font-semibold shadow-xl flex items-center gap-2">
+    <span id="toastText">Notification</span>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-5 text-center text-xs text-slate-500 border-t border-slate-200 bg-white mt-auto">
+    Grade 9 Geography — Unit 2: Climate of Ethiopia Interactive Assessment • Bilingual (English &amp; Amharic)
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. COMPLETE 50-ITEM QUESTION BANK (GRADE 9 GEOGRAPHY UNIT 2)
+       Matches every single item & answer key from Grade_9_Geography_Unit_2_50_MCQs_2.docx
+       Includes elaborated English and Amharic explanations for every item.
+    ========================================================================= */
+    const QUESTIONS = [
+      {
+        id: 1,
+        section: "2.1 Meaning of Weather and Climate",
+        question: "Which of the following best defines weather?",
+        options: [
+          "Short-term atmospheric conditions of a specific place",
+          "Long-term average atmospheric conditions of a large region",
+          "Seasonal shift of wind systems over a continent",
+          "Permanent distribution of flora and fauna in an area"
+        ],
+        correct: 0, // A
+        en: "Weather refers to the condition of the atmosphere—such as temperature, rainfall, air pressure, wind, humidity, and cloud cover—observed in a specific place over a short period of time (hour to hour or day to day).",
+        am: "የአየር ሁኔታ (Weather) ማለት በአንድ የተወሰነ ቦታ በአጭር ጊዜ ውስጥ (ከሰዓት ወደ ሰዓት ወይም ከቀን ወደ ቀን) የሚታይ የከባቢ አየር ሁኔታ ማለትም የሙቀት መጠን፣ ዝናብ፣ የአየር ግፊት፣ ነፋስ፣ እርጥበትና የደመና ሽፋን ሁኔታ ነው።"
+      },
+      {
+        id: 2,
+        section: "2.1 Meaning of Weather and Climate",
+        question: "How does climate differ from weather?",
+        options: [
+          "Climate changes from hour to hour, whereas weather remains constant",
+          "Climate applies only to highlands, whereas weather applies to lowlands",
+          "Climate only considers rainfall, whereas weather includes temperature",
+          "Climate is observed over a long period of time, whereas weather is short-term"
+        ],
+        correct: 3, // D
+        en: "While weather describes short-term, rapidly changing atmospheric conditions, climate is the average pattern of weather experienced in an area over a long period of time (typically 30–35 years).",
+        am: "የአየር ንብረት (Climate) በአንድ አካባቢ ለረጅም ጊዜ (በተለምዶ ከ30–35 ዓመታት) የሚታይ አማካይ የአየር ሁኔታ ሲሆን፣ የአየር ሁኔታ (Weather) ግን በአጭር ጊዜ ውስጥ የሚለዋወጥ የከባቢ አየር ሁኔታ ነው።"
+      },
+      {
+        id: 3,
+        section: "2.1 Meaning of Weather and Climate",
+        question: "Which statement is TRUE regarding the spatial coverage of climate?",
+        options: [
+          "Climate varies dramatically from one street to another daily",
+          "A large area can experience only one type of climate",
+          "Climate cannot be analyzed in terms of trends and fluctuations",
+          "Weather and climate have identical spatial and temporal scales"
+        ],
+        correct: 1, // B
+        en: "Climate covers broad geographic regions and considers long-term trends and fluctuations; therefore, a large geographic area can experience a single overarching type of climate.",
+        am: "የአየር ንብረት ሰፊ የሆነ መልክዓ ምድራዊ አካባቢን የሚሸፍን ሲሆን፣ አንድ ሰፊ አካባቢ አንድ ዓይነት የአየር ንብረት ሊኖረው ይችላል።"
+      },
+      {
+        id: 4,
+        section: "2.1 Meaning of Weather and Climate",
+        question: "Why is climate considered a fundamental control over human life?",
+        options: [
+          "It determines the geological age of rocks in a region",
+          "It governs the rotation speed of the Earth on its axis",
+          "It influences flora, fauna, agriculture, shelter, and clothing",
+          "It prevents any seasonal variation in atmospheric pressure"
+        ],
+        correct: 2, // C
+        en: "Climate strongly governs the distribution of natural vegetation (flora) and wildlife (fauna), which in turn determines the types of crops grown, agricultural activities, housing materials, and clothing styles.",
+        am: "የአየር ንብረት የዕፅዋትና የእንስሳት ስርጭትን ይቆጣጠራል፤ በዚህም ምክንያት የሰው ልጅ የሚያከናውነውን የግብርና ሥራ፣ የመኖሪያ ቤት ዓይነት እና የአለባበስ ሁኔታ በቀጥታ ይወስናል።"
+      },
+      {
+        id: 5,
+        section: "2.2 Elements of Weather and Climate",
+        question: "Any liquid or frozen water that forms in the atmosphere and falls back to Earth is known as:",
+        options: ["Humidity", "Precipitation", "Air pressure", "Condensation"],
+        correct: 1, // B
+        en: "Precipitation is defined as any liquid or frozen water—such as rain, sleet, hail, or snow—that forms in the atmosphere and falls back to the Earth's surface under gravity.",
+        am: "ዝናብ ወይም ርጥበት መውረድ (Precipitation) ማለት በከባቢ አየር ውስጥ ተፈጥሮ በፈሳሽ ወይም በበረዶ መልክ (ዝናብ፣ በረዶ፣ ካፊያ) ወደ ምድር የሚወርድ ውኃ ነው።"
+      },
+      {
+        id: 6,
+        section: "2.2 Elements of Weather and Climate",
+        question: "Which of the following is NOT listed as a form of precipitation in Unit 2?",
+        options: ["Fog", "Sleet", "Hail", "Rain"],
+        correct: 0, // A
+        en: "Unit 2 lists rain, sleet, hail, and snow as forms of precipitation. Fog consists of tiny water droplets suspended near the ground rather than falling from the sky.",
+        am: "በምዕራፍ 2 ውስጥ የተጠቀሱት የዝናብ (Precipitation) ዓይነቶች ዝናብ (rain)፣ በረዶ (snow/hail) እና ቅይጥ በረዶ (sleet) ናቸው። ጭጋግ (Fog) ግን ከሰማይ የሚወርድ ሳይሆን በምድር አቅራቢያ የሚንሳፈፍ የውኃ ጠብታ ነው።"
+      },
+      {
+        id: 7,
+        section: "2.2 Elements of Weather and Climate",
+        question: "The concentration of water vapor present in the air is referred to as:",
+        options: ["Temperature", "Sunshine", "Cloud cover", "Humidity"],
+        correct: 3, // D
+        en: "Humidity measures the amount or concentration of invisible water vapor held in the atmosphere at a given time.",
+        am: "እርጥበት (Humidity) ማለት በከባቢ አየር ውስጥ የሚገኘው የውኃ እንፋሎት መጠን ወይም ክምችት ነው።"
+      },
+      {
+        id: 8,
+        section: "2.2 Elements of Weather and Climate",
+        question: "What is air pressure?",
+        options: [
+          "The degree of hotness or coldness of the atmosphere",
+          "The direct sunlight to which a given area is exposed",
+          "The force exerted on a surface by the air above it due to gravity",
+          "The visible mass of water droplets suspended in the sky"
+        ],
+        correct: 2, // C
+        en: "Because air is made of gases that have mass, gravity pulls the column of air downward, exerting a force per unit area on Earth's surface known as air pressure.",
+        am: "የአየር ግፊት (Air pressure) ማለት በምድር ስበት (gravity) ምክንያት ከላያችን የሚገኘው የአየር ክብደት በምድር ገጽ ላይ የሚያሳርፈው ኃይል ነው።"
+      },
+      {
+        id: 9,
+        section: "2.2 Elements of Weather and Climate",
+        question: "Wind is primarily caused by:",
+        options: [
+          "Gravitational pull of the moon and ocean tides",
+          "Volcanic eruptions and tectonic faulting in the crust",
+          "Uniform cooling of the atmosphere over large oceans",
+          "Uneven heating of the Earth by the sun and Earth's rotation"
+        ],
+        correct: 3, // D
+        en: "Wind is the horizontal movement of air driven by pressure differences created by uneven solar heating of the Earth's surface, combined with the deflection caused by the Earth's rotation.",
+        am: "ነፋስ (Wind) የሚፈጠረው ፀሐይ የምድርን ገጽ እኩል ባለመሞቋ ምክንያት በሚፈጠር የአየር ግፊት ልዩነት እና በምድር በራሷ ዛቢያ ላይ መሽከርከር ነው።"
+      },
+      {
+        id: 10,
+        section: "2.2 Elements of Weather and Climate",
+        question: "A visible mass of water droplets or ice crystals suspended in the atmosphere is called a:",
+        options: ["Cloud", "Wind", "Sleet", "Barometer"],
+        correct: 0, // A
+        en: "Clouds form when water vapor cools and condenses into visible masses of tiny liquid water droplets or ice crystals suspended in the atmosphere.",
+        am: "ደመና (Cloud) ማለት በከባቢ አየር ውስጥ ተንሳፍፎ የሚታይ የጥቃቅን የውኃ ጠብታዎች ወይም የበረዶ ቅንጣቶች ክምችት ነው።"
+      },
+      {
+        id: 11,
+        section: "2.2 Elements of Weather and Climate",
+        question: "Which of the following is an element of weather and climate rather than a control?",
+        options: ["Sunshine", "Altitude", "Latitude", "Ocean current"],
+        correct: 0, // A
+        en: "Sunshine (direct sunlight) is an element of weather and climate (along with temperature, precipitation, humidity, air pressure, wind, and cloud), whereas altitude, latitude, and ocean currents are controls.",
+        am: "የፀሐይ ብርሃን (Sunshine) የአየር ሁኔታና የአየር ንብረት አካል (Element) ሲሆን፣ ከፍታ (Altitude)፣ ኬክሮስ (Latitude) እና የውቅያኖስ ሞገድ (Ocean current) ግን የአየር ንብረት ተቆጣጣሪዎች (Controls) ናቸው።"
+      },
+      {
+        id: 12,
+        section: "2.3 Controls of Weather and Climate",
+        question: "Which two physical factors dominantly control the climate of Ethiopia?",
+        options: [
+          "Ocean currents and distance from the sea",
+          "Ocean currents and mountain barriers",
+          "Distance from the sea and mountain barriers",
+          "Altitude and latitude"
+        ],
+        correct: 3, // D
+        en: "Although six general climate controls exist, Ethiopia's climate is dominantly controlled by its tropical latitude and its dramatic variations in altitude.",
+        am: "የኢትዮጵያን የአየር ንብረት በዋነኝነት የሚቆጣጠሩት ሁለቱ ተፈጥሯዊ ሁኔታዎች ከፍታ (Altitude) እና ኬክሮስ (Latitude) ናቸው።"
+      },
+      {
+        id: 13,
+        section: "2.3 Controls of Weather and Climate",
+        question: "As a climate control, latitude refers to the:",
+        options: [
+          "Angular location of a place relative to the sun's direct rays",
+          "Distance of a landmass from the nearest ocean",
+          "Height of a place above mean sea level",
+          "Side of a mountain facing moisture-laden winds"
+        ],
+        correct: 0, // A
+        en: "As a climate control, latitude determines the angle at which the sun's rays strike the Earth—vertical and concentrated near the equator, and slanting (oblique) toward the poles.",
+        am: "ኬክሮስ (Latitude) እንደ አየር ንብረት ተቆጣጣሪ የአንድን ቦታ አንግላዊ መገኛ ከፀሐይ ቀጥተኛ ጨረር አንፃር የሚገልጽ ሲሆን፣ በምድር ወገብ አካባቢ ጨረሩ ቀጥ ብሎ ስለሚያርፍ ከፍተኛ ሙቀት ይፈጥራል።"
+      },
+      {
+        id: 14,
+        section: "2.3 Controls of Weather and Climate",
+        question: "Compared to the polar regions, the equatorial region receives approximately how much more solar energy annually?",
+        options: ["1.5 times", "2.0 times", "2.5 times", "4.0 times"],
+        correct: 2, // C
+        en: "Because the sun's rays strike the equatorial zone directly and cover a smaller surface area, the equator receives roughly 2.5 times more solar energy annually than the polar regions.",
+        am: "የፀሐይ ጨረር በምድር ወገብ አካባቢ በቀጥታና በጠባብ ቦታ ላይ ተሰብስቦ ስለሚያርፍ፣ የምድር ወገብ አካባቢ ከዋልታዎች (Poles) ጋር ሲነፃፀር በዓመት 2.5 እጥፍ የሚበልጥ የፀሐይ ኃይል ያገኛል።"
+      },
+      {
+        id: 15,
+        section: "2.3 Controls of Weather and Climate",
+        question: "Which of the following is a direct consequence of Ethiopia's location within the tropical zone?",
+        options: [
+          "Very large annual range of temperature",
+          "High daily (diurnal) range of temperature",
+          "Extreme difference in daylight hours between summer and winter",
+          "Sub-zero temperatures throughout most of the year"
+        ],
+        correct: 1, // B
+        en: "Being in the tropical zone gives Ethiopia high temperatures most of the year, a high daily (diurnal) range of temperature, a small annual temperature range, and little variation in daylight length.",
+        am: "ኢትዮጵያ በሞቃታማው ቀጠና (Tropical zone) ውስጥ በመገኘቷ ዓመቱን ሙሉ ከፍተኛ ሙቀት፣ ከፍተኛ የዕለታዊ ሙቀት ልዩነት (Diurnal range) እና አነስተኛ ዓመታዊ የሙቀት ልዩነት ይታይባታል።"
+      },
+      {
+        id: 16,
+        section: "2.3 Controls of Weather and Climate",
+        question: "Which factor is the strongest control determining the spatial distribution of temperature in Ethiopia?",
+        options: ["Distance from sea", "Ocean current", "Altitude", "Mountain barrier"],
+        correct: 2, // C
+        en: "Altitude is the strongest control over the spatial distribution of temperature in Ethiopia: temperature drops steadily as elevation rises from the hot lowlands to the cool highlands.",
+        am: "በኢትዮጵያ ውስጥ የሙቀትን መልክዓ ምድራዊ ስርጭት የሚወስነው ዋነኛውና ጠንካራው ተቆጣጣሪ ከፍታ (Altitude) ነው፤ ከፍታ ሲጨምር የሙቀት መጠን ይቀንሳል።"
+      },
+      {
+        id: 17,
+        section: "2.3 Controls of Weather and Climate",
+        question: "Addis Ababa, Bako, and Awash all lie along 9°N latitude, yet Awash has an average annual temperature of 25°C while Addis Ababa has 16°C. This difference is mainly due to:",
+        options: ["Altitude", "Latitude", "Ocean currents", "Revolution"],
+        correct: 0, // A
+        en: "All three towns share the same latitude (9°N), but Addis Ababa sits at 2,200 m (16°C), Bako at 1,800 m (17°C), and Awash at 916 m (25°C), clearly demonstrating the cooling effect of altitude.",
+        am: "አዲስ አበባ (2,200 ሜ)፣ ባኮ (1,800 ሜ) እና አዋሽ (916 ሜ) በአንድ 9°N ኬክሮስ ላይ ቢገኙም የሙቀት ልዩነታቸው (16°C፣ 17°C እና 25°C) የተፈጠረው በከፍታ (Altitude) ልዩነት ምክንያት ነው።"
+      },
+      {
+        id: 18,
+        section: "2.3 Controls of Weather and Climate",
+        question: "What is the leeward side of a mountain also called?",
+        options: ["Windward slope", "Thermal zone", "Rain shadow", "Equatorial belt"],
+        correct: 2, // C
+        en: "The leeward side faces away from moisture-bearing winds and receives descending dry air, creating a dry region known as the rain shadow.",
+        am: "እርጥበት አዘል ነፋስን የማይጋፈጠውና አነስተኛ ዝናብ የሚያገኘው የተራራ ጎን (Leeward side) የዝናብ ጥላ (Rain shadow) በመባል ይታወቃል።"
+      },
+      {
+        id: 19,
+        section: "2.3 Controls of Weather and Climate",
+        question: "At what angle is the Earth's axis inclined to the normal of the ecliptic?",
+        options: ["15°", "23½°", "45°", "66½°"],
+        correct: 1, // B
+        en: "The Earth's rotational axis is tilted at 23½° (23.5°) to the normal of its orbital plane (the ecliptic), which causes seasonal shifts in sun angle and day length as Earth revolves.",
+        am: "የምድር ዛቢያ ከቀጥተኛው ምህዋር አንፃር 23½° (23.5 ዲግሪ) ያዘነበለ ሲሆን፣ ይህም የወቅቶችን መፈራረቅ ይፈጥራል።"
+      },
+      {
+        id: 20,
+        section: "2.3 Controls of Weather and Climate",
+        question: "What causes the temporal variation of temperature across different seasons in Ethiopia?",
+        options: [
+          "Revolution of the Earth and inclination of its axis",
+          "Movement of cold and warm ocean currents",
+          "Distance from the Red Sea and Indian Ocean",
+          "Presence of deep river gorges in the highlands"
+        ],
+        correct: 0, // A
+        en: "As the Earth revolves around the sun with its tilted axis (23½°), the angle of solar rays and daylight length change throughout the year, causing seasonal (temporal) temperature variations.",
+        am: "በኢትዮጵያ ውስጥ ከወቅት ወደ ወቅት የሚታየው የሙቀት መጠን መለዋወጥ የሚከሰተው ምድር በፀሐይ ዙሪያ በመዞሯ (Revolution) እና ዛቢያዋ 23½° በማዘንበሉ ምክንያት ነው።"
+      },
+      {
+        id: 21,
+        section: "2.3 Controls of Weather and Climate",
+        question: "According to the annual march of the seasons, when does the Summer Solstice occur in the Northern Hemisphere?",
+        options: ["March 21", "June 21", "September 23", "December 22"],
+        correct: 1, // B
+        en: "The Summer Solstice in the Northern Hemisphere occurs on June 21, when the sun's vertical rays reach the Tropic of Cancer (23½°N). March 21 and Sept 23 are equinoxes, and Dec 22 is the Winter Solstice.",
+        am: "በሰሜናዊ ንፍቀ ክበብ የበጋ ሶልስቲስ (Summer Solstice) የሚከሰተው ሰኔ 21 (June 21) ሲሆን፣ በዚህ ቀን የፀሐይ ጨረር በቀጥታ በካንሰር መስመር ላይ ያርፋል።"
+      },
+      {
+        id: 22,
+        section: "2.3 Controls of Weather and Climate",
+        question: "Why is the role of ocean currents and distance from the sea inconsequential in controlling Ethiopia's climate?",
+        options: [
+          "Ethiopia is located far in the interior away from major coastal influences",
+          "Ethiopia lies entirely in the Southern Hemisphere",
+          "Landmasses absorb heat much more slowly than water bodies",
+          "Cold ocean currents completely surround the Ethiopian highlands"
+        ],
+        correct: 0, // A
+        en: "Distance from the sea and ocean currents mainly influence immediate coastal zones along the Red Sea and Indian Ocean; because Ethiopia is landlocked in the interior, their climatic effect is negligible.",
+        am: "የውቅያኖስ ሞገዶችና ከባህር ያለው ርቀት ተጽዕኖ የሚያሳድሩት በባህር ዳርቻ አካባቢዎች ብቻ ነው፤ ኢትዮጵያ ወደ መሀል የብስ የገባችና የባህር በር የሌላት በመሆኗ ተጽዕኗቸው እዚህ ግባ የሚባል አይደለም።"
+      },
+      {
+        id: 23,
+        section: "2.4 Agro-climatic Zones of Ethiopia",
+        question: "How many traditional agro-climatic zones are identified in Ethiopia based on altitude and temperature?",
+        options: ["Three", "Four", "Five", "Six"],
+        correct: 2, // C
+        en: "Ethiopia has five traditional altitude-based agro-climatic zones: Wurch/Kur (Alpine), Dega (Temperate), Woina Dega (Subtropical), Kolla (Tropical), and Bereha (Desert).",
+        am: "በከፍታና በሙቀት መጠን ላይ ተመሥርቶ ኢትዮጵያ በአምስት (5) ባህላዊ የአየር ንብረት ክልሎች ትከፈላለች፤ እነሱም ውርጭ/ቁር፣ ደጋ፣ ወይና ደጋ፣ ቆላ እና በረሃ ናቸው።"
+      },
+      {
+        id: 24,
+        section: "2.4 Agro-climatic Zones of Ethiopia",
+        question: "Which Ethiopian agro-climatic zone corresponds globally to the Alpine or Afro-Alpine climate?",
+        options: ["Dega", "Wurch/Kur", "Woina Dega", "Kolla"],
+        correct: 1, // B
+        en: "The Wurch (or Kur) zone lies at 3,300 m and above with mean annual temperatures below 10°C, matching the global Alpine / Afro-Alpine climate classification.",
+        am: "ውርጭ ወይም ቁር (Wurch/Kur) የሚባለው የኢትዮጵያ የአየር ንብረት ክልል ከዓለም አቀፉ አልፓይን ወይም አፍሮ-አልፓይን (Alpine / Afro-Alpine) የአየር ንብረት ጋር ይመሳሰላል።"
+      },
+      {
+        id: 25,
+        section: "2.4 Agro-climatic Zones of Ethiopia",
+        question: "Areas located at altitudes of 3,300 meters and above with mean annual temperatures below 10°C belong to the:",
+        options: ["Woina Dega zone", "Dega zone", "Wurch zone", "Kolla zone"],
+        correct: 2, // C
+        en: "The Wurch zone represents Ethiopia's highest elevations (≥ 3,300 m a.m.s.l.) and coldest conditions (< 10°C mean annual temperature).",
+        am: "ከባህር ጠለል በላይ 3,300 ሜትር እና ከዚያ በላይ ከፍታ ያላቸውና አማካይ ዓመታዊ ሙቀታቸው ከ10°C በታች የሆኑ አካባቢዎች በውርጭ (Wurch) ክልል ውስጥ ይመደባሉ።"
+      },
+      {
+        id: 26,
+        section: "2.4 Agro-climatic Zones of Ethiopia",
+        question: "Which of the following mountain peaks is an example of a Wurch-zone area?",
+        options: ["Mount Ras Dashen", "Awash plain", "Danakil Depression", "Gambella lowland"],
+        correct: 0, // A
+        en: "Mount Ras Dashen (4,620 m) in Semien Gondar—along with Mt. Guna, Mt. Megezez, and Mt. Batu—is a classic example of a cold Wurch-zone mountain peak.",
+        am: "በሰሜን ጎንደር የሚገኘው የራስ ዳሽን ተራራ (4,620 ሜ) ከ3,300 ሜትር በላይ ከፍታ ስላለው የውርጭ (Wurch) ክልል ዋነኛ ምሳሌ ነው።"
+      },
+      {
+        id: 27,
+        section: "2.4 Agro-climatic Zones of Ethiopia",
+        question: "What is the altitudinal range and mean annual temperature of the Dega (Temperate) agro-climatic zone?",
+        options: [
+          "Above 3,300 m and below 10°C",
+          "2,300–3,300 m and 10–15°C",
+          "1,500–2,300 m and 15–20°C",
+          "500–1,500 m and 20–30°C"
+        ],
+        correct: 1, // B
+        en: "According to Table 2.2, the Dega (Temperate) zone spans altitudes between 2,300 m and 3,300 m with a cool mean annual temperature between 10°C and 15°C.",
+        am: "የደጋ (Dega/Temperate) የአየር ንብረት ክልል ከ2,300 እስከ 3,300 ሜትር ከፍታ ላይ የሚገኝ ሲሆን አማካይ ዓመታዊ ሙቀቱ ከ10°C እስከ 15°C ነው።"
+      },
+      {
+        id: 28,
+        section: "2.4 Agro-climatic Zones of Ethiopia",
+        question: "Historically, why was the Dega zone chosen as the home of concentrated human settlement in Ethiopia?",
+        options: [
+          "Presence of vast desert plains and strong winds",
+          "Proximity to the Red Sea coast for maritime trade",
+          "Temperatures consistently exceeding 30°C year-round",
+          "Secure location, reliable rainfall, and absence of malaria"
+        ],
+        correct: 3, // D
+        en: "People historically concentrated in the Dega highlands because elevated terrain offered natural defense/security, reliable rainfall for farming, and freedom from tropical diseases such as malaria.",
+        am: "በታሪክ ሰዎች በደጋማው ክልል በብዛት የሰፈሩበት ዋነኛ ምክንያት ለመከላከል አመቺና አስተማማኝ መሆኑ፣ አስተማማኝ ዝናብ መኖሩ እና እንደ ወባ (Malaria) ያሉ የቆላ በሽታዎች አለመኖራቸው ነው።"
+      },
+      {
+        id: 29,
+        section: "2.4 Agro-climatic Zones of Ethiopia",
+        question: "Which agro-climatic zone contains most of Ethiopia's agricultural land and is the main producer of surplus grain and enset?",
+        options: ["Wurch", "Woina Dega", "Dega", "Bereha"],
+        correct: 1, // B
+        en: "The Woina Dega (Subtropical) zone (1,500–2,300 m; 15–20°C) has mild temperatures and favorable rainfall, containing most of Ethiopia's farmland and producing surplus grain and enset.",
+        am: "ወይና ደጋ (Woina Dega) ክልል (1,500–2,300 ሜ) አብዛኛውን የኢትዮጵያ የእርሻ መሬት የያዘ ሲሆን፣ ትርፍ እህልና እንሰት በዋነኝነት የሚመረትበት ክልል ነው።"
+      },
+      {
+        id: 30,
+        section: "2.4 Agro-climatic Zones of Ethiopia",
+        question: "With regard to Ethiopia's traditional agro-climatic zones, which zone matches the Tropical climate (500–1,500 m; 20–30°C)?",
+        options: ["Bereha", "Dega", "Woina Dega", "Kolla"],
+        correct: 3, // D
+        en: "Kolla (warm-to-hot semi-arid lowlands) lies between 500 m and 1,500 m with mean annual temperatures of 20°C–30°C, corresponding to the Tropical climate.",
+        am: "ቆላ (Kolla) ከ500 እስከ 1,500 ሜትር ከፍታ ላይ የሚገኝና ከ20°C እስከ 30°C ሙቀት ያለው ሲሆን ከዓለም አቀፉ ሞቃታማ (Tropical) የአየር ንብረት ጋር ይመሳሰላል።"
+      },
+      {
+        id: 31,
+        section: "2.4 Agro-climatic Zones of Ethiopia",
+        question: "Which agro-climatic zone is characterized by altitudes below 500 m, annual rainfall below 400 mm, and temperatures over 30°C?",
+        options: ["Bereha", "Dega", "Wurch", "Kolla"],
+        correct: 0, // A
+        en: "Bereha is the hot arid (desert) climate found below 500 m elevation, marked by annual rainfall under 400 mm, temperatures over 30°C, strong winds, and low relative humidity.",
+        am: "በረሃ (Bereha) ከ500 ሜትር በታች በሆኑ ዝቅተኛ ቦታዎች የሚገኝ ሲሆን ዓመታዊ ዝናቡ ከ400 ሚ.ሜ በታች እና ሙቀቱ ከ30°C በላይ የሆነ ደረቅና ሞቃታማ የአየር ንብረት ነው።"
+      },
+      {
+        id: 32,
+        section: "2.4 Seasonal Variation of Temperature",
+        question: "In which part of Ethiopia is the highest temperature (over 45°C) recorded?",
+        options: ["Semien Mountains", "Danakil Depression", "Arsi-Bale Mountains", "Southwestern Plateau"],
+        correct: 1, // B
+        en: "The Danakil Depression (Afar lowlands), lying below sea level in the Bereha zone, records Ethiopia's highest temperatures—exceeding 45°C.",
+        am: "በኢትዮጵያ ውስጥ ከፍተኛው የሙቀት መጠን (ከ45°C በላይ) የሚመዘገበው በአፋር ዝቅተኛ ቦታ በሚገኘው የዳናኪል ዝቅተኛ ሥፍራ (Danakil Depression) ውስጥ ነው።"
+      },
+      {
+        id: 33,
+        section: "2.4 Seasonal Variation of Temperature",
+        question: "Why does Ethiopia experience a high diurnal range of temperature during the Bega season?",
+        options: [
+          "Heavy cloud cover traps heat during both day and night",
+          "The overhead sun remains directly above the Tropic of Cancer",
+          "Equatorial Westerlies bring continuous rain throughout the day",
+          "Clear skies allow intense daytime heating and rapid nighttime cooling"
+        ],
+        correct: 3, // D
+        en: "During the dry Bega season, cloudless skies let intense solar radiation heat the ground rapidly during the day, while at night the lack of clouds allows heat to escape quickly, causing abrupt cooling.",
+        am: "በበጋ ወቅት ሰማዩ ከደመና የጸዳ (ግልጽ) ስለሚሆን፣ ቀን ላይ ኃይለኛ የፀሐይ ሙቀት ወደ ምድር ይገባል፤ ሌሊት ደግሞ ሙቀቱ በፍጥነት ወደ ጠፈር ስለሚወጣ ከፍተኛ የቀንና የሌሊት ሙቀት ልዩነት (Diurnal range) ይፈጠራል።"
+      },
+      {
+        id: 34,
+        section: "2.4 Spatial & Temporal Rainfall Variation",
+        question: "What is the Inter-Tropical Convergence Zone (ITCZ)?",
+        options: [
+          "A high-pressure belt formed at the North and South Poles",
+          "A low-pressure zone where northeasterly and southeasterly trade winds converge",
+          "A permanent cold ocean current flowing along the Indian Ocean",
+          "A mountain barrier that blocks moisture from reaching the highlands"
+        ],
+        correct: 1, // B
+        en: "The ITCZ is a low atmospheric pressure belt created by the convergence of northeasterly and southeasterly trade winds; it oscillates north and south following the overhead sun, driving Ethiopia's rainfall.",
+        am: "ኢንተር-ትሮፒካል ኮንቨርጀንስ ዞን (ITCZ) የሰሜን ምሥራቅና የደቡብ ምሥራቅ የንግድ ነፋሳት (Trade winds) በመገናኘታቸው የሚፈጠር ዝቅተኛ የአየር ግፊት ቀጠና ሲሆን የፀሐይን እንቅስቃሴ ተከትሎ ወደ ሰሜንና ደቡብ ይንቀሳቀሳል።"
+      },
+      {
+        id: 35,
+        section: "2.4 Spatial & Temporal Rainfall Variation",
+        question: "Where is the ITCZ positioned in June, when Ethiopia comes under the influence of Equatorial Westerlies and Easterlies?",
+        options: ["Tropic of Capricorn", "Equator", "Arctic Circle", "Tropic of Cancer"],
+        correct: 3, // D
+        en: "In June, the overhead sun and the ITCZ shift north to the Tropic of Cancer (23½°N), drawing moisture-laden Equatorial Westerlies and Easterlies across Ethiopia to bring Kiremt rains.",
+        am: "በሰኔ ወር (June) የITCZ ቦታ ወደ ካንሰር መስመር (Tropic of Cancer) ስለሚጠጋ፣ እርጥበት አዘል የምድር ወገብ ምዕራባዊና ምሥራቃዊ ነፋሳት ወደ ኢትዮጵያ በመንፈስ የክረምት ዝናብ ያመጣሉ።"
+      },
+      {
+        id: 36,
+        section: "2.4 Spatial & Temporal Rainfall Variation",
+        question: "Which two rainy seasons together contribute more than 90% of Ethiopia's annual rainfall supply?",
+        options: ["Kiremt and Belg", "Meher and Bega", "Belg and Bega", "Kiremt and Meher"],
+        correct: 0, // A
+        en: "Ethiopia's two principal rainy seasons—Kiremt (summer: June–August) and Belg (spring: March–May)—together supply over 90% of the nation's total annual rainfall.",
+        am: "ክረምት (ከሰኔ እስከ ነሐሴ) እና በልግ (ከመጋቢት እስከ ግንቦት) ሁለቱ ዋና ዋና የዝናብ ወቅቶች ሲሆኑ በአንድነት ከ90% በላይ የሚሆነውን የኢትዮጵያን ዓመታዊ ዝናብ ይሸፍናሉ።"
+      },
+      {
+        id: 37,
+        section: "2.4 Spatial & Temporal Rainfall Variation",
+        question: "During the Bega (winter) season, which area of Ethiopia receives a small amount of rain from Northeast Trade winds passing over the Red Sea?",
+        options: ["Southwestern highlands", "Western lowlands", "Afar lowlands", "Northwestern highlands"],
+        correct: 2, // C
+        en: "In December–February (Bega), dry Northeast Trade winds prevail over most of Ethiopia, except the coastal/Afar lowlands where these winds pick up a small amount of moisture while crossing the Red Sea.",
+        am: "በበጋ ወቅት (ከታኅሣሥ እስከ የካቲት) ከሰሜን ምሥራቅ የሚነፍሱ ደረቅ ነፋሳት በቀይ ባህር ላይ ሲያልፉ ትንሽ እርጥበት በመያዝ ለአፋር ዝቅተኛ ቦታዎች (Afar lowlands) አነስተኛ ዝናብ ይሰጣሉ።"
+      },
+      {
+        id: 38,
+        section: "2.4 Rainfall Regions of Ethiopia",
+        question: "Which rainfall region of Ethiopia receives year-round rainfall (1,400–2,200 mm) due to the dominance of Equatorial Westerlies from the Atlantic Ocean?",
+        options: [
+          "Northwestern highlands (e.g., Gondar, Bahir Dar, Debre Markos)",
+          "Southeastern lowlands (e.g., Gode, Moyalle, Jigjiga)",
+          "Afar subdivision and middle Rift Valley (e.g., Assaita)",
+          "Southwestern plateau (e.g., Gore, Mizan, Metu, Bonga)"
+        ],
+        correct: 3, // D
+        en: "The Southwestern plateau (Wollega, Kafa, Illubabor, Gamo and Goffa—stations like Gore, Mizan, Metu, Bonga, Gambella) receives 1,400–2,200 mm of year-round rain from Atlantic Equatorial Westerlies.",
+        am: "ዓመቱን ሙሉ ዝናብ የሚያገኘው ክልል (1,400–2,200 ሚ.ሜ) የደቡብ ምዕራብ ደጋማ አካባቢ (ጎሬ፣ ሚዛን፣ መቱ፣ ቦንጋ፣ ጋምቤላ) ሲሆን፣ ዝናቡን የሚያገኘው ከአትላንቲክ ውቅያኖስ በሚመጡ የምድር ወገብ ምዕራባዊ ነፋሳት ነው።"
+      },
+      {
+        id: 39,
+        section: "2.4 Rainfall Regions of Ethiopia",
+        question: "Which is the LARGEST rainfall region in Ethiopia, covering the Northwest Highlands and Western Lowlands?",
+        options: [
+          "Winter rainfall region",
+          "Year-round rainfall region",
+          "Autumn-and-spring rainfall region",
+          "Summer rainfall region"
+        ],
+        correct: 3, // D
+        en: "The Summer rainfall region (Region A on Fig. 2.5), encompassing the Northwest Highlands and Western Lowlands (e.g., Gondar, Bahir Dar, Debre Markos, Fitche), is the largest rainfall region in Ethiopia.",
+        am: "የክረምት ዝናብ ክልል (Summer rainfall region) የሰሜን ምዕራብ ደጋማ ቦታዎችንና የምዕራብ ቆላማ ቦታዎችን (ጎንደር፣ ባህር ዳር፣ ደብረ ማርቆስ፣ ፍቼ) የሚሸፍን ሲሆን በኢትዮጵያ ትልቁ የዝናብ ክልል ነው።"
+      },
+      {
+        id: 40,
+        section: "2.4 Rainfall Regions of Ethiopia",
+        question: "Which moisture-bearing winds bring rain to the Autumn-and-Spring rainfall region (Southeastern Highlands and Lowlands) from the Indian Ocean?",
+        options: [
+          "Northeast Trade winds",
+          "Equatorial Westerlies",
+          "Equatorial Easterlies",
+          "Polar Easterlies"
+        ],
+        correct: 2, // C
+        en: "The Autumn-and-Spring rainfall region (Southeastern Highlands and Lowlands: Gode, Moyalle, Jigjiga, Yabello) receives its rainfall from Equatorial Easterlies blowing from the Indian Ocean.",
+        am: "ለደቡብ ምሥራቅ ደጋማና ቆላማ አካባቢዎች (ጎዴ፣ ሞያሌ፣ ጅግጅጋ፣ ያቤሎ) በመጸውና በበልግ ወቅት ከሕንድ ውቅያኖስ እርጥበት በመያዝ ዝናብ የሚያመጡት የምድር ወገብ ምሥራቃዊ ነፋሳት (Equatorial Easterlies) ናቸው።"
+      },
+      {
+        id: 41,
+        section: "2.5 Measurements of Weather and Climate",
+        question: "Which instrument is used to measure air temperature?",
+        options: ["Barometer", "Thermometer", "Anemometer", "Rain gauge"],
+        correct: 1, // B
+        en: "A thermometer is a narrow glass tube filled with mercury or alcohol that expands when heated and contracts when cooled to measure air temperature.",
+        am: "የአየር ሙቀት መጠንን ለመለካት የሚያገለግለው መሣሪያ ቴርሞሜትር (Thermometer) ሲሆን በውስጡ ባለው ሜርኩሪ ወይም አልኮል መለጠጥና መኮማተር ይሠራል።"
+      },
+      {
+        id: 42,
+        section: "2.5 Measurements of Weather and Climate",
+        question: "On the Fahrenheit temperature scale, what are the freezing point and boiling point of water respectively?",
+        options: ["0°F and 100°F", "10°F and 180°F", "32°F and 212°F", "32°F and 100°F"],
+        correct: 2, // C
+        en: "On the Fahrenheit (°F) scale, water freezes at 32°F and boils at 212°F (compared to 0°C and 100°C on the Centigrade/Celsius scale).",
+        am: "በፋራናይት (°F) የሙቀት መለኪያ ላይ የውኃ መቀዝቀዣ (መርጊያ) ነጥብ 32°F ሲሆን የመፍያ ነጥቡ ደግሞ 212°F ነው (በሴልሺየስ 0°C እና 100°C ነው)።"
+      },
+      {
+        id: 43,
+        section: "2.5 Measurements of Weather and Climate",
+        question: "Using the formula F = (C × 9/5) + 32, what is 25°C converted to degrees Fahrenheit?",
+        options: ["57°F", "68°F", "77°F", "85°F"],
+        correct: 2, // C
+        en: "Substitute C = 25 into F = (C × 9/5) + 32: (25 × 9/5) + 32 = (5 × 9) + 32 = 45 + 32 = 77°F.",
+        am: "F = (C × 9/5) + 32 የሚለውን ቀመር ስንጠቀም፤ F = (25 × 9/5) + 32 = 45 + 32 = 77°F ይሆናል።"
+      },
+      {
+        id: 44,
+        section: "2.5 Measurements of Weather and Climate",
+        question: "Using the formula C = (F − 32) × 5/9, what is 68°F converted to degrees Centigrade?",
+        options: ["15°C", "20°C", "25°C", "30°C"],
+        correct: 1, // B
+        en: "Substitute F = 68 into C = (F − 32) × 5/9: (68 − 32) × 5/9 = 36 × 5/9 = 4 × 5 = 20°C.",
+        am: "C = (F − 32) × 5/9 የሚለውን ቀመር ስንጠቀም፤ C = (68 − 32) × 5/9 = 36 × 5/9 = 20°C ይሆናል።"
+      },
+      {
+        id: 45,
+        section: "2.5 Measurements of Weather and Climate",
+        question: "How is the daily (diurnal) range of temperature calculated?",
+        options: [
+          "Adding daily maximum and minimum temperatures and dividing by 2",
+          "Adding all mean monthly temperatures and dividing by 12",
+          "Subtracting the daily minimum temperature from the daily maximum temperature",
+          "Subtracting the coldest month's temperature from the hottest month's temperature"
+        ],
+        correct: 2, // C
+        en: "The daily (diurnal) range of temperature is the difference between the highest (maximum) and lowest (minimum) temperatures recorded during a 24-hour day.",
+        am: "የዕለታዊ ሙቀት ልዩነት (Daily/Diurnal range of temperature) የሚሰላው በአንድ ቀን ውስጥ ከተመዘገበው ከፍተኛ የሙቀት መጠን ላይ ዝቅተኛውን የሙቀት መጠን በመቀነስ ነው።"
+      },
+      {
+        id: 46,
+        section: "2.5 Measurements of Weather and Climate",
+        question: "Why is the top of a rain gauge anchored approximately 30 cm above the ground surface?",
+        options: [
+          "To prevent rain splash from the ground from affecting the measurement",
+          "To allow wind to blow rain away from the container",
+          "To ensure the container absorbs maximum solar radiation",
+          "To measure air pressure simultaneously with rainfall"
+        ],
+        correct: 0, // A
+        en: "Anchoring the rim of a rain gauge about 30 cm above ground prevents raindrops splashing off the soil from entering the funnel and inflating the rainfall reading.",
+        am: "የዝናብ መለኪያ (Rain gauge) አፍ ከመሬት በ30 ሴ.ሜ ከፍ ብሎ የሚተከለው፣ መሬት ላይ ተመልሶ የሚረጭ ዝናብ (Rain splash) ወደ ዕቃው ገብቶ የልኬቱን ትክክለኛነት እንዳያዛባ ለመከላከል ነው።"
+      },
+      {
+        id: 47,
+        section: "2.5 Measurements of Weather and Climate",
+        question: "How is mean annual rainfall calculated for a given location?",
+        options: [
+          "Adding annual rainfall totals for 30–35 years and dividing by the number of years",
+          "Adding the rainfall of the 12 months of a single year",
+          "Adding daily rainfall for one month and dividing by 30",
+          "Subtracting the driest month's rainfall from the wettest month's rainfall"
+        ],
+        correct: 0, // A
+        en: "Mean annual rainfall is obtained by summing the total annual rainfall recorded over a long period of 30–35 years and dividing by the total number of years.",
+        am: "አማካይ ዓመታዊ ዝናብ (Mean annual rainfall) የሚሰላው ከ30 እስከ 35 ዓመታት የተመዘገበውን ዓመታዊ የዝናብ መጠን ደምሮ ለዓመታቱ ብዛት በማካፈል ነው።"
+      },
+      {
+        id: 48,
+        section: "2.5 Measurements of Weather and Climate",
+        question: "Which instrument measures air pressure, and what is the standard sea-level pressure in millibars?",
+        options: [
+          "Anemometer; 760 millibars",
+          "Wind vane; 1013.25 millibars",
+          "Thermometer; 1000 millibars",
+          "Barometer; 1013.25 millibars"
+        ],
+        correct: 3, // D
+        en: "Air pressure is measured with a barometer in millibars (mb) or millimeters (mm). At standard sea level, the mercury column reads 1013.25 millibars (or 760 mm).",
+        am: "የአየር ግፊት የሚለካው በባሮሜትር (Barometer) ሲሆን፣ በባህር ጠለል ላይ ያለው መደበኛ የአየር ግፊት 1013.25 ሚሊባር (ወይም 760 ሚ.ሜ) ነው።"
+      },
+      {
+        id: 49,
+        section: "2.5 Measurements of Weather and Climate",
+        question: "Which weather instrument is held at arm's length above the head so its cups can rotate freely to measure wind speed?",
+        options: ["Wind vane", "Anemometer", "Barometer", "Rain gauge"],
+        correct: 1, // B
+        en: "An anemometer has rotating cups that spin faster as wind blows stronger; holding it at arm's length above the head prevents body interference for accurate wind speed measurement.",
+        am: "የነፋስ ፍጥነትን ለመለካት የሚያገለግለው መሣሪያ አኔሞሜትር (Anemometer) ሲሆን፣ ኩባያዎቹ ያለ እንቅፋት እንዲሽከረከሩ ከራስ በላይ በእጅ ርዝመት ከፍ ተደርጎ ይያዛል።"
+      },
+      {
+        id: 50,
+        section: "2.5 Measurements of Weather and Climate",
+        question: "If a wind vane indicates that wind is blowing from the west and travelling eastwards, what is that wind called?",
+        options: ["Easterly wind", "Southerly wind", "Northerly wind", "Westerly wind"],
+        correct: 3, // D
+        en: "Wind direction is always named after the compass direction it blows FROM. Therefore, wind blowing from the west towards the east is called a westerly wind.",
+        am: "የነፋስ አቅጣጫ የሚሰየመው ነፋሱ ከሚመጣበት (ከሚነፍስበት) አቅጣጫ ነው። ስለዚህ ከምዕራብ ተነሥቶ ወደ ምሥራቅ የሚነፍስ ነፋስ ምዕራባዊ ነፋስ (Westerly wind) ይባላል።"
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    const TEACHER_EMAIL = "mesayferedegn2@gmail.com";
+    const STORAGE_KEY = "g9_geo_unit2_teacher_records_v1";
+
+    /* =========================================================================
+       2. APPLICATION STATE
+    ========================================================================= */
+    let studentName = "";
+    let studentId = "";
+    let currentIndex = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null); // null or 0..3 (locked once chosen)
+    let quizSubmitted = false;
+    let startTime = null;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+    let autoNarrator = true;
+    let selectedBritishVoice = null;
+    let lastActiveView = "welcomeView";
+    let modalCallback = null;
+
+    /* =========================================================================
+       3. BRITISH FEMALE VOICE NARRATOR (Web Speech API)
+    ========================================================================= */
+    function pickBritishFemaleVoice() {
+      if (!("speechSynthesis" in window)) {
+        updateVoiceStatus("Speech synthesis is not supported in this browser.");
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return;
+
+      // Priority list of well-known British English female voices across Chrome, Edge, Safari, macOS, Windows
+      const preferredFemaleNames = [
+        "google uk english female",
+        "microsoft sonia",
+        "microsoft libby",
+        "microsoft hazel",
+        "microsoft susan",
+        "serena",
+        "martha",
+        "kate",
+        "stephanie",
+        "emma",
+        "amy",
+        "samantha"
+      ];
+
+      // 1. Exact British English (en-GB) + female keyword match
+      let chosen = voices.find(v =>
+        v.lang && v.lang.toLowerCase().replace("_", "-").startsWith("en-gb") &&
+        (preferredFemaleNames.some(name => v.name.toLowerCase().includes(name)) ||
+         v.name.toLowerCase().includes("female"))
+      );
+
+      // 2. Any British English (en-GB) voice excluding obvious male names
+      if (!chosen) {
+        const maleHints = ["male", "daniel", "george", "ryan", "oliver", "arthur", "thomas", "brian"];
+        chosen = voices.find(v =>
+          v.lang && v.lang.toLowerCase().replace("_", "-").startsWith("en-gb") &&
+          !maleHints.some(m => v.name.toLowerCase().includes(m))
+        );
+      }
+
+      // 3. Any en-GB voice at all
+      if (!chosen) {
+        chosen = voices.find(v => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith("en-gb"));
+      }
+
+      // 4. Fallback to any female English voice
+      if (!chosen) {
+        chosen = voices.find(v =>
+          v.lang && v.lang.toLowerCase().startsWith("en") &&
+          (preferredFemaleNames.some(name => v.name.toLowerCase().includes(name)) ||
+           v.name.toLowerCase().includes("female"))
+        );
+      }
+
+      // 5. Fallback to first English voice
+      if (!chosen) {
+        chosen = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || voices[0];
+      }
+
+      selectedBritishVoice = chosen;
+      if (chosen) {
+        updateVoiceStatus(`British Narrator Ready: ${chosen.name} (${chosen.lang})`);
+      }
+    }
+
+    function updateVoiceStatus(msg) {
+      const el = document.getElementById("voiceStatusText");
+      if (el) el.textContent = msg;
+    }
+
+    if ("speechSynthesis" in window) {
+      pickBritishFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = pickBritishFemaleVoice;
+    }
+
+    function speakText(text) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        if (!selectedBritishVoice) pickBritishFemaleVoice();
+        if (selectedBritishVoice) {
+          utterance.voice = selectedBritishVoice;
+        }
+        utterance.lang = "en-GB";
+        utterance.rate = 0.96;
+        utterance.pitch = 1.08; // Crisp, warm British female tone
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.error("Speech error:", err);
+      }
+    }
+
+    function stopSpeaking() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function toggleAutoNarrator() {
+      autoNarrator = !autoNarrator;
+      const lbl = document.getElementById("headerNarratorLabel");
+      const btn = document.getElementById("headerNarratorBtn");
+      if (autoNarrator) {
+        lbl.textContent = "Narrator: ON";
+        btn.classList.remove("bg-slate-100", "text-slate-600", "border-slate-300");
+        btn.classList.add("bg-emerald-50", "text-emerald-800", "border-emerald-200");
+        showToast("British female narrator enabled.");
+      } else {
+        stopSpeaking();
+        lbl.textContent = "Narrator: OFF";
+        btn.classList.remove("bg-emerald-50", "text-emerald-800", "border-emerald-200");
+        btn.classList.add("bg-slate-100", "text-slate-600", "border-slate-300");
+        showToast("Narrator muted.");
+      }
+    }
+
+    function testNarratorVoice() {
+      speakText("Hello! Welcome to the Grade 9 Geography interactive assessment on the Climate of Ethiopia. Let us begin!");
+    }
+
+    function speakCurrentQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const optsSpeech = q.options.map((o, i) => `Option ${LETTERS[i]}: ${o}.`).join(" ");
+      speakText(`Question ${q.id}. ${q.question} ${optsSpeech}`);
+    }
+
+    function speakCurrentExplanation() {
+      const q = QUESTIONS[currentIndex];
+      speakText(`The correct answer is Option ${LETTERS[q.correct]}: ${q.options[q.correct]}. ${q.en}`);
+    }
+
+    /* =========================================================================
+       4. VIEW MANAGEMENT & QUIZ LIFECYCLE
+    ========================================================================= */
+    function showView(viewId) {
+      ["welcomeView", "quizView", "resultsView", "teacherView"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+      if (viewId !== "teacherView") {
+        lastActiveView = viewId;
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startQuiz() {
+      const nameInput = document.getElementById("studentName").value.trim();
+      const idInput = document.getElementById("studentId").value.trim();
+      const errBox = document.getElementById("formError");
+      const errText = document.getElementById("formErrorText");
+
+      if (!nameInput || !idInput) {
+        errText.textContent = "Please enter both your Full Name and ID Number before starting the quiz.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
+
+      studentName = nameInput;
+      studentId = idInput;
+      currentIndex = 0;
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      quizSubmitted = false;
+      elapsedSeconds = 0;
+      startTime = Date.now();
+
+      document.getElementById("displayStudentName").textContent = studentName;
+      document.getElementById("displayStudentId").textContent = `ID: ${studentId}`;
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        document.getElementById("timerDisplay").textContent = `⏱ ${formatTime(elapsedSeconds)}`;
+      }, 1000);
+
+      showView("quizView");
+      renderQuestion();
+
+      if (autoNarrator) {
+        speakCurrentQuestion();
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    /* =========================================================================
+       5. RENDER QUESTION & IRREVERSIBLE INSTANT FEEDBACK
+    ========================================================================= */
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const chosenIdx = userAnswers[currentIndex];
+      const isAnswered = chosenIdx !== null;
+
+      // Update Progress & Score
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const correctCount = userAnswers.reduce((acc, ans, idx) => acc + (ans === QUESTIONS[idx].correct ? 1 : 0), 0);
+
+      document.getElementById("progressText").textContent = `Question ${currentIndex + 1} of ${QUESTIONS.length}`;
+      document.getElementById("answeredCountText").textContent = `${answeredCount} Answered • ${QUESTIONS.length - answeredCount} Remaining`;
+      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+      document.getElementById("liveScoreBadge").textContent = `Score: ${correctCount} / ${QUESTIONS.length}`;
+      document.getElementById("questionTopicBadge").textContent = `Section ${q.section}`;
+      document.getElementById("questionText").textContent = `${q.id}. ${q.question}`;
+
+      // Lock notice
+      const lockNotice = document.getElementById("lockNotice");
+      if (isAnswered) {
+        lockNotice.textContent = "🔒 Answer locked (irreversible). Review the English and Amharic explanations below.";
+        lockNotice.className = "mt-2 text-xs text-indigo-600 font-semibold";
+      } else {
+        lockNotice.textContent = "Click an option button below. Your selection is irreversible and will be graded immediately.";
+        lockNotice.className = "mt-2 text-xs text-slate-500 font-medium";
+      }
+
+      // Render Option Buttons
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cardClasses =
+          "group w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 ";
+        let badgeClasses =
+          "w-8 h-8 rounded-xl shrink-0 flex items-center justify-center font-extrabold text-sm transition ";
+
+        if (!isAnswered) {
+          cardClasses +=
+            "bg-white border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 hover:shadow-md active:scale-[0.99] cursor-pointer";
+          badgeClasses +=
+            "bg-slate-100 text-slate-700 group-hover:bg-emerald-600 group-hover:text-white";
+        } else {
+          // Locked state: highlight correct in green, wrong chosen in red
+          if (idx === q.correct) {
+            cardClasses += "bg-emerald-50 border-emerald-500 shadow-sm cursor-not-allowed";
+            badgeClasses += "bg-emerald-600 text-white";
+          } else if (idx === chosenIdx && chosenIdx !== q.correct) {
+            cardClasses += "bg-rose-50 border-rose-500 shadow-sm cursor-not-allowed";
+            badgeClasses += "bg-rose-600 text-white";
+          } else {
+            cardClasses += "bg-slate-50/70 border-slate-200 opacity-60 cursor-not-allowed";
+            badgeClasses += "bg-slate-200 text-slate-500";
+          }
+        }
+
+        btn.className = cardClasses;
+        btn.onclick = () => selectOption(idx);
+
+        const statusIcon = isAnswered
+          ? idx === q.correct
+            ? '<span class="ml-auto text-emerald-600 font-extrabold text-base shrink-0">✓</span>'
+            : idx === chosenIdx
+              ? '<span class="ml-auto text-rose-600 font-extrabold text-base shrink-0">✕</span>'
+              : ""
+          : "";
+
+        btn.innerHTML = `
+          <span class="${badgeClasses}">${LETTERS[idx]}</span>
+          <span class="text-sm sm:text-base font-medium text-slate-800 leading-snug pt-0.5">${optText}</span>
+          ${statusIcon}
+        `;
+        container.appendChild(btn);
+      });
+
+      // Render Instant Feedback & Bilingual Explanation
+      const feedbackBox = document.getElementById("feedbackBox");
+      const feedbackHeader = document.getElementById("feedbackHeader");
+      if (isAnswered) {
+        const isCorrect = chosenIdx === q.correct;
+        feedbackBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "bg-rose-50", "border-rose-300");
+        if (isCorrect) {
+          feedbackBox.classList.add("bg-emerald-50", "border-emerald-300");
+          feedbackHeader.innerHTML = `<span class="text-emerald-700">✅ Correct! Option ${LETTERS[q.correct]} is the right answer.</span>`;
+        } else {
+          feedbackBox.classList.add("bg-rose-50", "border-rose-300");
+          feedbackHeader.innerHTML = `<span class="text-rose-700">❌ Incorrect. You selected ${LETTERS[chosenIdx]}, but the correct answer is Option ${LETTERS[q.correct]}.</span>`;
+        }
+        document.getElementById("explanationEn").textContent = q.en;
+        document.getElementById("explanationAm").textContent = q.am;
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+
+      // Navigation Buttons State
+      document.getElementById("backBtn").disabled = currentIndex === 0;
+      const skipNextBtn = document.getElementById("skipNextBtn");
+      const skipNextLabel = document.getElementById("skipNextLabel");
+      if (currentIndex === QUESTIONS.length - 1) {
+        skipNextBtn.classList.add("hidden");
+      } else {
+        skipNextBtn.classList.remove("hidden");
+        skipNextLabel.textContent = isAnswered ? "Next Question" : "Skip / Jump Next";
+      }
+    }
+
+    function selectOption(optionIdx) {
+      // Irreversible lock: ignore if already answered
+      if (userAnswers[currentIndex] !== null) return;
+
+      userAnswers[currentIndex] = optionIdx;
+      const q = QUESTIONS[currentIndex];
+      const isCorrect = optionIdx === q.correct;
+
+      renderQuestion();
+
+      // Narrate instant feedback if auto-narrator is ON
+      if (autoNarrator) {
+        if (isCorrect) {
+          speakText(`Correct! ${q.en}`);
+        } else {
+          speakText(`Incorrect. The correct answer is Option ${LETTERS[q.correct]}: ${q.options[q.correct]}. ${q.en}`);
+        }
+      }
+    }
+
+    function nextQuestion() {
+      stopSpeaking();
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        if (autoNarrator) speakCurrentQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      stopSpeaking();
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        if (autoNarrator) speakCurrentQuestion();
+      }
+    }
+
+    /* =========================================================================
+       6. QUESTION NAVIGATOR MAP MODAL
+    ========================================================================= */
+    function toggleNavigatorModal() {
+      const modal = document.getElementById("navigatorModal");
+      if (modal.classList.contains("hidden")) {
+        renderNavigatorGrid();
+        modal.classList.remove("hidden");
+      } else {
+        modal.classList.add("hidden");
+      }
+    }
+
+    function renderNavigatorGrid() {
+      const grid = document.getElementById("navigatorGrid");
+      grid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "h-10 rounded-xl font-bold text-xs transition flex items-center justify-center border ";
+
+        if (ans === null) {
+          cls += "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        } else if (ans === q.correct) {
+          cls += "bg-emerald-500 text-white border-emerald-600";
+        } else {
+          cls += "bg-rose-500 text-white border-rose-600";
+        }
+
+        if (idx === currentIndex) {
+          cls += " ring-2 ring-indigo-600 ring-offset-1";
+        }
+
+        btn.className = cls;
+        btn.textContent = q.id;
+        btn.onclick = () => {
+          stopSpeaking();
+          currentIndex = idx;
+          toggleNavigatorModal();
+          renderQuestion();
+          if (autoNarrator) speakCurrentQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    /* =========================================================================
+       7. SUBMISSION, AUTO-GRADING & EMAIL REPORT
+    ========================================================================= */
+    function requestSubmitQuiz() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        openCustomModal(
+          "Submit Quiz?",
+          `You still have ${unanswered} unanswered question(s). Unanswered questions will be marked as 0. Are you sure you want to submit and grade your quiz now?`,
+          "Submit Anyway",
+          finalizeQuiz
+        );
+      } else {
+        openCustomModal(
+          "Submit Completed Quiz",
+          "You have answered all 50 questions! Click Confirm to view your auto-graded score and email your results.",
+          "Submit & Grade",
+          finalizeQuiz
+        );
+      }
+    }
+
+    function finalizeQuiz() {
+      closeCustomModal();
+      stopSpeaking();
+      clearInterval(timerInterval);
+      quizSubmitted = true;
+
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans === null) skipped++;
+        else if (ans === q.correct) correct++;
+        else wrong++;
+      });
+
+      const percent = Math.round((correct / QUESTIONS.length) * 100);
+      const grade = getLetterGrade(percent);
+      const submittedAt = new Date().toLocaleString();
+      const timeFormatted = formatTime(elapsedSeconds);
+
+      // Save to Teacher Dashboard (localStorage)
+      saveTeacherRecord({
+        name: studentName,
+        id: studentId,
+        correct,
+        wrong,
+        skipped,
+        total: QUESTIONS.length,
+        percent,
+        grade,
+        time: timeFormatted,
+        submittedAt
+      });
+
+      // Populate Results View
+      document.getElementById("resStudentName").textContent = studentName;
+      document.getElementById("resStudentMeta").textContent = `ID: ${studentId} • Submitted: ${submittedAt}`;
+      document.getElementById("resPercent").textContent = `${percent}%`;
+      document.getElementById("resScoreFraction").textContent = `${correct} / ${QUESTIONS.length}`;
+      document.getElementById("resGradeBadge").textContent = `Grade: ${grade}`;
+
+      document.getElementById("statCorrect").textContent = correct;
+      document.getElementById("statWrong").textContent = wrong;
+      document.getElementById("statSkipped").textContent = skipped;
+      document.getElementById("statTime").textContent = timeFormatted;
+
+      renderReviewList("all");
+      showView("resultsView");
+
+      if (autoNarrator) {
+        speakText(`Congratulations ${studentName}. You have completed the quiz with a score of ${correct} out of ${QUESTIONS.length}, which is ${percent} percent.`);
+      }
+    }
+
+    function getLetterGrade(pct) {
+      if (pct >= 90) return "A (Excellent)";
+      if (pct >= 80) return "B (Very Good)";
+      if (pct >= 70) return "C (Good)";
+      if (pct >= 50) return "D (Pass)";
+      return "F (Needs Review)";
+    }
+
+    function buildScoreEmailBody() {
+      const correct = userAnswers.reduce((acc, ans, idx) => acc + (ans === QUESTIONS[idx].correct ? 1 : 0), 0);
+      const skipped = userAnswers.filter(a => a === null).length;
+      const wrong = QUESTIONS.length - correct - skipped;
+      const percent = Math.round((correct / QUESTIONS.length) * 100);
+      return [
+        "GRADE 9 GEOGRAPHY — UNIT 2 (CLIMATE OF ETHIOPIA) QUIZ REPORT",
+        "=============================================================",
+        `Student Full Name : ${studentName}`,
+        `Student ID Number : ${studentId}`,
+        `Final Score       : ${correct} / ${QUESTIONS.length} (${percent}%)`,
+        `Grade             : ${getLetterGrade(percent)}`,
+        `Correct Answers   : ${correct}`,
+        `Incorrect Answers : ${wrong}`,
+        `Unanswered Items  : ${skipped}`,
+        `Time Taken        : ${formatTime(elapsedSeconds)}`,
+        `Submission Date   : ${new Date().toLocaleString()}`,
+        "============================================================="
+      ].join("\n");
+    }
+
+    function sendScoreViaEmail() {
+      const correct = userAnswers.reduce((acc, ans, idx) => acc + (ans === QUESTIONS[idx].correct ? 1 : 0), 0);
+      const percent = Math.round((correct / QUESTIONS.length) * 100);
+      const subject = encodeURIComponent(`Grade 9 Geography Unit 2 Quiz Score - ${studentName} (${studentId}) - ${percent}%`);
+      const body = encodeURIComponent(buildScoreEmailBody());
+      const mailtoUrl = `mailto:${TEACHER_EMAIL}?subject=${subject}&body=${body}`;
+      window.location.href = mailtoUrl;
+      showToast(`Opening email app addressed to ${TEACHER_EMAIL}...`);
+    }
+
+    function copyScoreReport() {
+      const text = `To: ${TEACHER_EMAIL}\n\n${buildScoreEmailBody()}`;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Score report copied! Paste it into your email to mesayferedegn2@gmail.com.");
+      } catch (e) {
+        showToast("Could not copy automatically. Please use the Email button.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* =========================================================================
+       8. DETAILED REVIEW LIST (ALL 50 ITEMS)
+    ========================================================================= */
+    function filterReview(mode) {
+      renderReviewList(mode);
+    }
+
+    function renderReviewList(mode) {
+      const list = document.getElementById("reviewList");
+      list.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        const isCorrect = chosen === q.correct;
+        if (mode === "correct" && !isCorrect) return;
+        if (mode === "wrong" && isCorrect) return;
+
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-2xl border ${
+          isCorrect ? "bg-emerald-50/50 border-emerald-200" : "bg-rose-50/50 border-rose-200"
+        } space-y-2`;
+
+        const studentChoiceText =
+          chosen === null
+            ? '<span class="text-amber-700 font-bold">Skipped (No Answer)</span>'
+            : `<span class="${isCorrect ? "text-emerald-700" : "text-rose-700"} font-bold">${LETTERS[chosen]}. ${q.options[chosen]}</span>`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-bold text-slate-900">${q.id}. ${q.question}</p>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold shrink-0 ${
+              isCorrect ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"
+            }">${isCorrect ? "✓ Correct" : "✕ Wrong"}</span>
+          </div>
+          <div class="text-xs sm:text-sm space-y-1">
+            <div>Your Answer: ${studentChoiceText}</div>
+            <div>Correct Answer: <span class="text-emerald-800 font-bold">${LETTERS[q.correct]}. ${q.options[q.correct]}</span></div>
+          </div>
+          <div class="text-xs text-slate-700 bg-white/80 p-3 rounded-xl border border-slate-200/70 space-y-1.5">
+            <p><strong class="text-emerald-700">EN:</strong> ${q.en}</p>
+            <p class="font-amharic"><strong class="text-indigo-700">አማርኛ:</strong> ${q.am}</p>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      if (!list.hasChildNodes()) {
+        list.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">No questions match this filter.</p>`;
+      }
+    }
+
+    function restartQuiz() {
+      stopSpeaking();
+      clearInterval(timerInterval);
+      document.getElementById("studentName").value = "";
+      document.getElementById("studentId").value = "";
+      showView("welcomeView");
+    }
+
+    /* =========================================================================
+       9. TEACHER RESULTS DASHBOARD (localStorage Persistence + CSV Export)
+    ========================================================================= */
+    function loadTeacherRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveTeacherRecord(record) {
+      const records = loadTeacherRecords();
+      records.unshift(record);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        console.error("Could not persist record:", e);
+      }
+    }
+
+    function openTeacherDashboard() {
+      stopSpeaking();
+      renderTeacherTable();
+      showView("teacherView");
+    }
+
+    function closeTeacherDashboard() {
+      showView(lastActiveView || "welcomeView");
+    }
+
+    function renderTeacherTable() {
+      const records = loadTeacherRecords();
+      const query = (document.getElementById("dashSearch").value || "").toLowerCase().trim();
+      const filtered = records.filter(
+        r => r.name.toLowerCase().includes(query) || r.id.toLowerCase().includes(query)
+      );
+
+      // Update summary KPIs
+      document.getElementById("dashTotalStudents").textContent = records.length;
+      if (records.length > 0) {
+        const avg = Math.round(records.reduce((s, r) => s + r.percent, 0) / records.length);
+        const highest = Math.max(...records.map(r => r.percent));
+        const passRate = Math.round((records.filter(r => r.percent >= 50).length / records.length) * 100);
+        document.getElementById("dashAvgScore").textContent = `${avg}%`;
+        document.getElementById("dashHighest").textContent = `${highest}%`;
+        document.getElementById("dashPassRate").textContent = `${passRate}%`;
+      } else {
+        document.getElementById("dashAvgScore").textContent = "0%";
+        document.getElementById("dashHighest").textContent = "0%";
+        document.getElementById("dashPassRate").textContent = "0%";
+      }
+
+      const tbody = document.getElementById("teacherTableBody");
+      tbody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 px-4 text-center text-slate-500 text-sm">
+              No student submissions recorded yet. Complete and submit the quiz to see results here.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      filtered.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50 transition";
+        const pillColor =
+          r.percent >= 80
+            ? "bg-emerald-100 text-emerald-800"
+            : r.percent >= 50
+              ? "bg-amber-100 text-amber-800"
+              : "bg-rose-100 text-rose-800";
+
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-semibold text-slate-500">${idx + 1}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${r.name}</td>
+          <td class="py-3 px-4 text-slate-700 font-mono text-xs">${r.id}</td>
+          <td class="py-3 px-4 font-bold text-slate-800">${r.correct} / ${r.total}</td>
+          <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${pillColor}">${r.percent}%</span></td>
+          <td class="py-3 px-4 text-slate-600 text-xs">${r.time}</td>
+          <td class="py-3 px-4 text-slate-500 text-xs">${r.submittedAt}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportResultsCSV() {
+      const records = loadTeacherRecords();
+      if (records.length === 0) {
+        showToast("No records available to export.");
+        return;
+      }
+      const headers = ["Full Name", "ID Number", "Correct", "Wrong", "Skipped", "Total", "Percentage", "Grade", "Time Taken", "Submitted At"];
+      const rows = records.map(r => [
+        `"${r.name.replace(/"/g, '""')}"`,
+        `"${r.id.replace(/"/g, '""')}"`,
+        r.correct,
+        r.wrong,
+        r.skipped,
+        r.total,
+        `${r.percent}%`,
+        `"${r.grade}"`,
+        r.time,
+        `"${r.submittedAt}"`
+      ]);
+      const csvContent = [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Grade9_Geography_Unit2_Results.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Exported student results as CSV!");
+    }
+
+    function confirmClearDashboard() {
+      openCustomModal(
+        "Clear All Student Records?",
+        "This will permanently delete all saved student quiz results from this browser's Teacher Dashboard.",
+        "Clear All",
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          closeCustomModal();
+          renderTeacherTable();
+          showToast("All Teacher Dashboard records cleared.");
+        }
+      );
+    }
+
+    /* =========================================================================
+       10. CUSTOM MODAL & TOAST UTILITIES
+    ========================================================================= */
+    function openCustomModal(title, message, confirmLabel, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+      confirmBtn.textContent = confirmLabel || "Confirm";
+      modalCallback = onConfirm;
+      confirmBtn.onclick = () => {
+        if (typeof modalCallback === "function") modalCallback();
+      };
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+
+    function closeCustomModal() {
+      document.getElementById("customModal").classList.add("hidden");
+      modalCallback = null;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
